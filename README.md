@@ -118,6 +118,25 @@ stellar contract build      # wasm artifacts into target/
 SOURCE=my-key ./scripts/deploy_testnet.sh   # deploy + initialize, in order
 ```
 
+Or use the one-command targets in the `justfile` / `Makefile` (identical
+recipes either way; run `just` or `make` to list them):
+
+```bash
+just build        # stellar contract build
+just test         # cargo test
+just fmt          # cargo fmt --all
+just clippy       # cargo clippy --all-targets -- -D warnings
+just check        # fmt-check + clippy + test + build, as CI runs them
+just optimize     # stellar contract build --optimize
+SOURCE=my-key just deploy   # deploy + initialize, in order
+just clean        # cargo clean
+```
+
+`make build`, `make test`, … work the same. Deploy settings come from the
+environment: `SOURCE` (Stellar CLI identity, default `tuitio-deployer`),
+`NETWORK` (default `testnet`), and `DISPUTE_WINDOW` (seconds, default
+`604800`).
+
 The registry deploys **before** the escrow: the escrow stores the registry
 address at initialization and cross-calls it on every grant creation.
 
@@ -126,6 +145,7 @@ address at initialization and cross-calls it on every grant creation.
 ```
 contracts/institution-registry/   verification of tuition payees
 contracts/tuition-escrow/         grant lifecycle and fund custody
+justfile / Makefile               one-command build/test/deploy targets
 scripts/deploy_testnet.sh         ordered deploy + initialize
 deployments/testnet.json          deployed contract addresses
 ```

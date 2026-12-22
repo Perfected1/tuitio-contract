@@ -13,6 +13,10 @@ Stack: Rust / Soroban (soroban-sdk 27, wasm32v1-none).
 cargo fmt --all -- --check && cargo clippy --all-targets -- -D warnings && cargo test
 ```
 
+The `justfile` and `Makefile` wrap the common workflows (`just check` /
+`make check` runs the three checks above plus the wasm build; `just` or
+`make` alone lists every target).
+
 All three checks must pass before a PR is reviewable.
 
 ## Workflow
